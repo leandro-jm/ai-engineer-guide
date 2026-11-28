@@ -1,0 +1,556 @@
+{
+ "fetchedAt": "2026-11-28",
+ "source": "api.npmjs.org/downloads e pypistats.org (último mês)",
+ "pkgs": {
+  "567-labs/instructor": {
+   "registry": "pypi",
+   "pkg": "instructor",
+   "monthly": 10611415
+  },
+  "Aider-AI/aider": {
+   "registry": "pypi",
+   "pkg": "aider-chat",
+   "monthly": 351958
+  },
+  "All-Hands-AI/OpenHands": {
+   "registry": "pypi",
+   "pkg": "openhands-ai",
+   "monthly": 228542
+  },
+  "Arize-ai/phoenix": {
+   "registry": "pypi",
+   "pkg": "arize-phoenix",
+   "monthly": 573885
+  },
+  "BerriAI/litellm": {
+   "registry": "pypi",
+   "pkg": "litellm",
+   "monthly": 105713666
+  },
+  "BoundaryML/baml": {
+   "registry": "pypi",
+   "pkg": "baml-py",
+   "monthly": 522831
+  },
+  "ChromeDevTools/chrome-devtools-mcp": {
+   "registry": "npm",
+   "pkg": "chrome-devtools-mcp",
+   "monthly": 9977227
+  },
+  "ComposioHQ/composio": {
+   "registry": "pypi",
+   "pkg": "composio",
+   "monthly": 2267637
+  },
+  "EleutherAI/lm-evaluation-harness": {
+   "registry": "pypi",
+   "pkg": "lm-eval",
+   "monthly": 1136916
+  },
+  "Fission-AI/OpenSpec": {
+   "registry": "npm",
+   "pkg": "@fission-ai/openspec",
+   "monthly": 5893071
+  },
+  "FlagOpen/FlagEmbedding": {
+   "registry": "pypi",
+   "pkg": "FlagEmbedding",
+   "monthly": 481327
+  },
+  "Giskard-AI/giskard": {
+   "registry": "pypi",
+   "pkg": "giskard",
+   "monthly": 10849
+  },
+  "HKUDS/LightRAG": {
+   "registry": "pypi",
+   "pkg": "lightrag-hku",
+   "monthly": 169429
+  },
+  "HumanSignal/label-studio": {
+   "registry": "pypi",
+   "pkg": "label-studio",
+   "monthly": 41007
+  },
+  "NVIDIA/NeMo-Guardrails": {
+   "registry": "pypi",
+   "pkg": "nemoguardrails",
+   "monthly": 469292
+  },
+  "NVIDIA/garak": {
+   "registry": "pypi",
+   "pkg": "garak",
+   "monthly": 56932
+  },
+  "Portkey-AI/gateway": {
+   "registry": "npm",
+   "pkg": "@portkey-ai/gateway",
+   "monthly": 4797
+  },
+  "QwenLM/qwen-code": {
+   "registry": "npm",
+   "pkg": "@qwen-code/qwen-code",
+   "monthly": 663336
+  },
+  "SWE-agent/mini-swe-agent": {
+   "registry": "pypi",
+   "pkg": "mini-swe-agent",
+   "monthly": 14756398
+  },
+  "UKGovernmentBEIS/inspect_ai": {
+   "registry": "pypi",
+   "pkg": "inspect-ai",
+   "monthly": 3489064
+  },
+  "UKPLab/sentence-transformers": {
+   "registry": "pypi",
+   "pkg": "sentence-transformers",
+   "monthly": 22367591
+  },
+  "Unstructured-IO/unstructured": {
+   "registry": "pypi",
+   "pkg": "unstructured",
+   "monthly": 2558656
+  },
+  "agentops-ai/agentops": {
+   "registry": "pypi",
+   "pkg": "agentops",
+   "monthly": 85316
+  },
+  "agno-agi/agno": {
+   "registry": "pypi",
+   "pkg": "agno",
+   "monthly": 2538215
+  },
+  "ajv-validator/ajv": {
+   "registry": "npm",
+   "pkg": "ajv",
+   "monthly": 2264299602
+  },
+  "anthropic-experimental/sandbox-runtime": {
+   "registry": "npm",
+   "pkg": "@anthropic-ai/sandbox-runtime",
+   "monthly": 3439106
+  },
+  "anthropics/anthropic-sdk-python": {
+   "registry": "pypi",
+   "pkg": "anthropic",
+   "monthly": 214893421
+  },
+  "anthropics/claude-agent-sdk-python": {
+   "registry": "pypi",
+   "pkg": "claude-agent-sdk",
+   "monthly": 39999550
+  },
+  "anthropics/claude-code": {
+   "registry": "npm",
+   "pkg": "@anthropic-ai/claude-code",
+   "monthly": 70132363
+  },
+  "bmad-code-org/BMAD-METHOD": {
+   "registry": "npm",
+   "pkg": "bmad-method",
+   "monthly": 107231
+  },
+  "braintrustdata/autoevals": {
+   "registry": "pypi",
+   "pkg": "autoevals",
+   "monthly": 4968583
+  },
+  "browser-use/browser-use": {
+   "registry": "pypi",
+   "pkg": "browser-use",
+   "monthly": 7859735
+  },
+  "camel-ai/camel": {
+   "registry": "pypi",
+   "pkg": "camel-ai",
+   "monthly": 57019
+  },
+  "chroma-core/chroma": {
+   "registry": "pypi",
+   "pkg": "chromadb",
+   "monthly": 8098876
+  },
+  "colinhacks/zod": {
+   "registry": "npm",
+   "pkg": "zod",
+   "monthly": 1965532188
+  },
+  "comet-ml/opik": {
+   "registry": "pypi",
+   "pkg": "opik",
+   "monthly": 2694727
+  },
+  "confident-ai/deepeval": {
+   "registry": "pypi",
+   "pkg": "deepeval",
+   "monthly": 3359506
+  },
+  "crewAIInc/crewAI": {
+   "registry": "pypi",
+   "pkg": "crewai",
+   "monthly": 2498111
+  },
+  "datalab-to/marker": {
+   "registry": "pypi",
+   "pkg": "marker-pdf",
+   "monthly": 87472
+  },
+  "deepset-ai/haystack": {
+   "registry": "pypi",
+   "pkg": "haystack-ai",
+   "monthly": 719451
+  },
+  "docling-project/docling": {
+   "registry": "pypi",
+   "pkg": "docling",
+   "monthly": 4362821
+  },
+  "dottxt-ai/outlines": {
+   "registry": "pypi",
+   "pkg": "outlines",
+   "monthly": 1354523
+  },
+  "e2b-dev/E2B": {
+   "registry": "pypi",
+   "pkg": "e2b",
+   "monthly": 10028416
+  },
+  "evidentlyai/evidently": {
+   "registry": "pypi",
+   "pkg": "evidently",
+   "monthly": 844997
+  },
+  "explodinggradients/ragas": {
+   "registry": "pypi",
+   "pkg": "ragas",
+   "monthly": 1249433
+  },
+  "eyaltoledano/claude-task-master": {
+   "registry": "npm",
+   "pkg": "task-master-ai",
+   "monthly": 61723
+  },
+  "facebookresearch/faiss": {
+   "registry": "pypi",
+   "pkg": "faiss-cpu",
+   "monthly": 12908834
+  },
+  "firecrawl/firecrawl": {
+   "registry": "pypi",
+   "pkg": "firecrawl-py",
+   "monthly": 6856474
+  },
+  "getzep/graphiti": {
+   "registry": "pypi",
+   "pkg": "graphiti-core",
+   "monthly": 900124
+  },
+  "google-gemini/gemini-cli": {
+   "registry": "npm",
+   "pkg": "@google/gemini-cli",
+   "monthly": 2150318
+  },
+  "google/adk-python": {
+   "registry": "pypi",
+   "pkg": "google-adk",
+   "monthly": 11340636
+  },
+  "google/langextract": {
+   "registry": "pypi",
+   "pkg": "langextract",
+   "monthly": 482615
+  },
+  "guidance-ai/guidance": {
+   "registry": "pypi",
+   "pkg": "guidance",
+   "monthly": 15482
+  },
+  "huggingface/evaluate": {
+   "registry": "pypi",
+   "pkg": "evaluate",
+   "monthly": 3388222
+  },
+  "huggingface/peft": {
+   "registry": "pypi",
+   "pkg": "peft",
+   "monthly": 9703205
+  },
+  "huggingface/tokenizers": {
+   "registry": "pypi",
+   "pkg": "tokenizers",
+   "monthly": 225805691
+  },
+  "huggingface/transformers": {
+   "registry": "pypi",
+   "pkg": "transformers",
+   "monthly": 121518033
+  },
+  "jlowin/fastmcp": {
+   "registry": "pypi",
+   "pkg": "fastmcp",
+   "monthly": 76523721
+  },
+  "lancedb/lancedb": {
+   "registry": "pypi",
+   "pkg": "lancedb",
+   "monthly": 6244159
+  },
+  "langchain-ai/langchain": {
+   "registry": "pypi",
+   "pkg": "langchain",
+   "monthly": 156451989
+  },
+  "langchain-ai/langgraph": {
+   "registry": "pypi",
+   "pkg": "langgraph",
+   "monthly": 61303430
+  },
+  "letta-ai/letta": {
+   "registry": "pypi",
+   "pkg": "letta",
+   "monthly": 8561
+  },
+  "lm-sys/FastChat": {
+   "registry": "pypi",
+   "pkg": "fschat",
+   "monthly": 68085
+  },
+  "lm-sys/RouteLLM": {
+   "registry": "pypi",
+   "pkg": "routellm",
+   "monthly": 3607
+  },
+  "mastra-ai/mastra": {
+   "registry": "npm",
+   "pkg": "@mastra/core",
+   "monthly": 14741397
+  },
+  "microsoft/LLMLingua": {
+   "registry": "pypi",
+   "pkg": "llmlingua",
+   "monthly": 38270
+  },
+  "microsoft/TypeChat": {
+   "registry": "npm",
+   "pkg": "typechat",
+   "monthly": 17724
+  },
+  "microsoft/graphrag": {
+   "registry": "pypi",
+   "pkg": "graphrag",
+   "monthly": 42085
+  },
+  "microsoft/markitdown": {
+   "registry": "pypi",
+   "pkg": "markitdown",
+   "monthly": 21007092
+  },
+  "microsoft/playwright-mcp": {
+   "registry": "npm",
+   "pkg": "@playwright/mcp",
+   "monthly": 45057063
+  },
+  "microsoft/presidio": {
+   "registry": "pypi",
+   "pkg": "presidio-analyzer",
+   "monthly": 6698635
+  },
+  "microsoft/promptflow": {
+   "registry": "pypi",
+   "pkg": "promptflow",
+   "monthly": 35467
+  },
+  "microsoft/semantic-kernel": {
+   "registry": "pypi",
+   "pkg": "semantic-kernel",
+   "monthly": 355028
+  },
+  "mirascope/mirascope": {
+   "registry": "pypi",
+   "pkg": "mirascope",
+   "monthly": 18890
+  },
+  "ml-explore/mlx-lm": {
+   "registry": "pypi",
+   "pkg": "mlx-lm",
+   "monthly": 613312
+  },
+  "mlc-ai/xgrammar": {
+   "registry": "pypi",
+   "pkg": "xgrammar",
+   "monthly": 5999799
+  },
+  "mlflow/mlflow": {
+   "registry": "pypi",
+   "pkg": "mlflow",
+   "monthly": 23689371
+  },
+  "modelcontextprotocol/inspector": {
+   "registry": "npm",
+   "pkg": "@modelcontextprotocol/inspector",
+   "monthly": 3297115
+  },
+  "modelcontextprotocol/python-sdk": {
+   "registry": "pypi",
+   "pkg": "mcp",
+   "monthly": 339478190
+  },
+  "modelcontextprotocol/typescript-sdk": {
+   "registry": "npm",
+   "pkg": "@modelcontextprotocol/sdk",
+   "monthly": 384161967
+  },
+  "noamgat/lm-format-enforcer": {
+   "registry": "pypi",
+   "pkg": "lm-format-enforcer",
+   "monthly": 3036502
+  },
+  "nomic-ai/gpt4all": {
+   "registry": "pypi",
+   "pkg": "gpt4all",
+   "monthly": 41510
+  },
+  "openai/codex": {
+   "registry": "npm",
+   "pkg": "@openai/codex",
+   "monthly": 115498330
+  },
+  "openai/openai-agents-python": {
+   "registry": "pypi",
+   "pkg": "openai-agents",
+   "monthly": 20280099
+  },
+  "openai/openai-python": {
+   "registry": "pypi",
+   "pkg": "openai",
+   "monthly": 390613961
+  },
+  "openai/tiktoken": {
+   "registry": "pypi",
+   "pkg": "tiktoken",
+   "monthly": 231099083
+  },
+  "opendatalab/MinerU": {
+   "registry": "pypi",
+   "pkg": "mineru",
+   "monthly": 122419
+  },
+  "openlit/openlit": {
+   "registry": "pypi",
+   "pkg": "openlit",
+   "monthly": 394871
+  },
+  "promptfoo/promptfoo": {
+   "registry": "npm",
+   "pkg": "promptfoo",
+   "monthly": 5252036
+  },
+  "protectai/llm-guard": {
+   "registry": "pypi",
+   "pkg": "llm-guard",
+   "monthly": 124081
+  },
+  "pydantic/logfire": {
+   "registry": "pypi",
+   "pkg": "logfire",
+   "monthly": 18596645
+  },
+  "pydantic/pydantic": {
+   "registry": "pypi",
+   "pkg": "pydantic",
+   "monthly": 1206785164
+  },
+  "pydantic/pydantic-ai": {
+   "registry": "pypi",
+   "pkg": "pydantic-ai",
+   "monthly": 6920807
+  },
+  "run-llama/llama_index": {
+   "registry": "pypi",
+   "pkg": "llama-index",
+   "monthly": 1734654
+  },
+  "sgl-project/sglang": {
+   "registry": "pypi",
+   "pkg": "sglang",
+   "monthly": 438219
+  },
+  "simonw/llm": {
+   "registry": "pypi",
+   "pkg": "llm",
+   "monthly": 626198
+  },
+  "stanfordnlp/dspy": {
+   "registry": "pypi",
+   "pkg": "dspy",
+   "monthly": 6564412
+  },
+  "strands-agents/sdk-python": {
+   "registry": "pypi",
+   "pkg": "strands-agents",
+   "monthly": 38536887
+  },
+  "tadata-org/fastapi_mcp": {
+   "registry": "pypi",
+   "pkg": "fastapi-mcp",
+   "monthly": 1353494
+  },
+  "tensorzero/tensorzero": {
+   "registry": "pypi",
+   "pkg": "tensorzero",
+   "monthly": 32473
+  },
+  "topoteretes/cognee": {
+   "registry": "pypi",
+   "pkg": "cognee",
+   "monthly": 205770
+  },
+  "traceloop/openllmetry": {
+   "registry": "pypi",
+   "pkg": "traceloop-sdk",
+   "monthly": 2429319
+  },
+  "truera/trulens": {
+   "registry": "pypi",
+   "pkg": "trulens",
+   "monthly": 23649
+  },
+  "unslothai/unsloth": {
+   "registry": "pypi",
+   "pkg": "unsloth",
+   "monthly": 753373
+  },
+  "upstash/context7": {
+   "registry": "npm",
+   "pkg": "@upstash/context7-mcp",
+   "monthly": 4726385
+  },
+  "vanna-ai/vanna": {
+   "registry": "pypi",
+   "pkg": "vanna",
+   "monthly": 163974
+  },
+  "vercel-labs/skills": {
+   "registry": "npm",
+   "pkg": "skills",
+   "monthly": 22507066
+  },
+  "vercel/ai": {
+   "registry": "npm",
+   "pkg": "ai",
+   "monthly": 196200876
+  },
+  "vllm-project/vllm": {
+   "registry": "pypi",
+   "pkg": "vllm",
+   "monthly": 2858028
+  },
+  "zilliztech/GPTCache": {
+   "registry": "pypi",
+   "pkg": "gptcache",
+   "monthly": 129279
+  }
+ }
+}

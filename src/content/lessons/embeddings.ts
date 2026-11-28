@@ -1,0 +1,35 @@
+import type { Lesson, MetricVal, Tone } from '../../types';
+import { C, CARD, E, F, P } from '../helpers';
+
+// prettier-ignore
+export const embeddings: Lesson = (() => {
+const B={tx:E('doc','Textos',0,4),emb:E('emb','Modelo de\nembeddings',4,4),idx:E('vdb','Índice\nvetorial',8.5,4),
+ q:E('user','Pergunta',0,11),app:E('app','App',4,11),ev:E('eval','Seus evals',12.5,4),e2:E('emb','Modelo\nnovo',4,0),i2:E('vdb','Índice v2',8.5,0)};
+const M=(d:MetricVal,sz:MetricVal)=>({d,sz});
+// Premissa: 1 milhão de chunks, vetores em float32 (4 bytes por dimensão). Tamanho = n × dimensões × 4.
+const N=1e6;
+const gb=(d:number)=>(N*d*4/1e9).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+' GB';
+const m=(d:number,t:Tone='')=>M([d.toLocaleString('pt-BR'),t],C([gb(d),t]));
+const ing=F('tx emb idx','data',1,false);
+return {id:'embeddings',mod:'m3',title:'Embeddings',sub:'Texto vira vetor, e “parecido” vira distância. É a base da busca semântica.',min:10,lvl:'Iniciante',
+ metrics:[['d','Dimensões do vetor'],['sz','Índice (1 milhão de chunks)']],legend:['req','res','data'],
+ goals:[['Entender o que é um embedding',0],['Comparar vetores por similaridade',1],['Diferenciar consulta de documento',3],['Escolher um modelo de embeddings',4],['Pesar dimensões contra custo',5]],
+ steps:[
+ {short:'Vetor',ch:'setup',title:'Texto vira um vetor',body:['Um modelo de embeddings lê um texto e devolve uma lista de números — um <b>vetor</b>. Textos com significado parecido ficam próximos nesse espaço, mesmo sem palavras em comum.','“Como cancelo meu pedido?” e “quero desistir da compra” caem perto um do outro. É isso que a busca semântica explora.'],call:['insight','Um embedding não guarda o texto: guarda uma posição. O texto original fica ao lado, como metadado.'],
+  m:m(1536),sc:{e:{...P(B,'tx emb idx'),k:CARD(8,9,'Vizinhos no espaço',['“como cancelo meu pedido?”','“quero desistir da compra”   perto','“qual o horário da loja?”    longe'],260)},f:[ing]}},
+ {short:'Similaridade',ch:'technique',title:'Parecido = perto',body:['A medida mais usada é a <b>similaridade de cosseno</b>: o ângulo entre dois vetores, ignorando o tamanho.','Quando o modelo já devolve vetores normalizados (comprimento 1), cosseno e produto escalar dão a mesma ordenação — e o produto escalar é mais barato de calcular. É o caso documentado dos modelos da Voyage AI.'],call:['tip','Confira na documentação do seu modelo se os vetores vêm normalizados e qual métrica ele recomenda. Configure o índice com a mesma.'],src:['embeddings-doc'],chg:['+ métrica: cosseno'],
+  m:m(1536),sc:{e:P(B,'tx emb idx q app',{idx:{tag:'cosseno'}}),f:[ing,F('q app emb idx','req',1.2)]}},
+ {short:'Pré-calcular',ch:'technique',title:'Por que calcular antes',body:['Dá para comparar dois textos passando o par inteiro por um modelo. Mas isso exige uma inferência por par: achar o par mais parecido entre 10 mil frases levaria cerca de 65 horas com BERT.','Com embeddings, cada texto é processado <b>uma vez</b>; comparar vira aritmética entre vetores. No mesmo teste, o Sentence-BERT levou cerca de 5 segundos.'],call:['insight','Essa é a divisão clássica: embeddings (rápidos, calculados antes) para recuperar candidatos; um modelo que lê o par junto (reranker) para ordenar poucos.'],src:['sbert'],chg:['+ vetores calculados na ingestão'],
+  m:m(1536),sc:{e:P(B,'tx emb idx q app',{emb:{tag:'1 vez por texto'},idx:{tag:'comparar = aritmética'}}),f:[ing,F('q app emb idx','req',1.2)]}},
+ {short:'Consulta × doc',ch:'technique',title:'Pergunta e documento não são simétricos',body:['Uma pergunta curta e o parágrafo que a responde têm formas diferentes. Vários modelos aceitam um parâmetro que diz qual dos dois está sendo vetorizado.','Na Voyage AI, por exemplo, <code>input_type="document"</code> na ingestão e <code>input_type="query"</code> na busca — recomendado para toda tarefa de recuperação.'],call:['warn','Esquecer esse parâmetro não dá erro: só piora a busca em silêncio.'],src:['embeddings-doc'],chg:['+ input_type: document na ingestão','+ input_type: query na busca'],
+  m:m(1536),sc:{e:P(B,'tx emb idx q app',{tx:{tag:'document'},q:{tag:'query'}}),f:[ing,F('q app emb idx','req',1.2)]}},
+ {short:'Qual modelo',ch:'problem',title:'Não existe o melhor modelo de embeddings',body:['O benchmark MTEB compara modelos em 8 tipos de tarefa, 58 conjuntos de dados e 112 idiomas. A conclusão dos autores: nenhum método domina em todas as tarefas.','Um modelo ótimo em classificação pode ser mediano em recuperação, ou fraco em português e no vocabulário do seu domínio.'],call:['tip','Use o ranking para montar a lista de candidatos e decida com um eval de recuperação feito com as suas perguntas e os seus documentos.'],src:['mteb'],chg:['+ eval de recuperação com dados próprios'],
+  m:m(1536),sc:{e:P(B,'tx emb idx q app ev',{ev:{tag:'recall nas suas perguntas'}}),k:[['ev','idx','dash']],f:[ing,F('q app emb idx','req',1),F('ev idx','req',.8)]}},
+ {short:'Dimensões',ch:'tradeoff',title:'Mais dimensões, mais índice',body:['Cada dimensão ocupa 4 bytes por vetor. Com 1 milhão de chunks, dobrar as dimensões dobra a memória do índice — e a busca fica mais lenta.','Modelos treinados com a técnica <em>Matryoshka</em> concentram a informação nas primeiras dimensões: dá para <b>truncar</b> o vetor e perder pouco. Na OpenAI, o parâmetro <code>dimensions</code> faz isso; segundo a documentação, o modelo grande encurtado para 256 dimensões ainda supera o modelo anterior com 1.536.'],call:['insight','Dimensão é um parâmetro de custo. Meça o recall em cada tamanho antes de pagar pelo maior.'],src:['matryoshka','embeddings-openai'],chg:['~ dimensões: 3.072 → 256'],
+  m:m(256,'good'),sc:{e:{...P(B,'tx emb idx q app',{emb:{tag:'dimensions: 256'}}),k:CARD(11.5,8,'1 milhão de chunks · float32',[`3.072 dimensões   ${gb(3072)}`,`1.536 dimensões   ${gb(1536)}`,`  256 dimensões   ${gb(256)}`],240)},f:[ing,F('q app emb idx','req',1.2)]}},
+ {short:'Trocar',ch:'problem',title:'Trocar de modelo é reindexar tudo',body:['Vetores de modelos diferentes vivem em espaços diferentes: não dá para comparar uma pergunta vetorizada pelo modelo novo com documentos vetorizados pelo antigo.','Mudar de modelo (ou de versão) significa gerar de novo o embedding de todos os chunks.'],call:['tip','Grave o nome e a versão do modelo em cada vetor, construa o índice novo em paralelo e só troque depois de comparar os dois nos evals.'],chg:['+ modelo e versão nos metadados','+ índice v2 em paralelo'],
+  m:m(256),sc:{e:P(B,'tx emb idx e2 i2 q app',{i2:{tag:'em construção'},idx:{tag:'em uso'}}),f:[F('tx e2 i2','data',1.2,false),F('q app emb idx','req',1)]}},
+ {short:'Resumo',ch:'recap',recap:['Embedding: texto vira <b>vetor</b>; significado parecido fica perto.','Compare com <b>cosseno</b> (ou produto escalar, se os vetores são normalizados).','Diga ao modelo se o texto é <b>consulta</b> ou <b>documento</b>.','Nenhum modelo vence em tudo: escolha com eval nos seus dados.','Dimensões custam memória; trocar de modelo exige <b>reindexar</b>.'],
+  m:m(256),sc:{e:P(B,'tx emb idx q app ev'),k:[['ev','idx','dash']],f:[ing,F('q app emb idx','req',1)]}}
+ ]};
+})();
