@@ -1,0 +1,25 @@
+# Deploy no Dokploy como serviço "Docker Compose".
+# O domínio é configurado na aba Domains do Dokploy (serviço "web", porta 8080):
+# ele mesmo adiciona as labels do Traefik e a rede dokploy-network.
+# Por isso não há "ports" (nada é publicado direto no host) nem "container_name".
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ai-engineer-guide:latest
+    restart: unless-stopped
+    expose:
+      - "8080"
+    # Somente leitura: o nginx só precisa escrever em /tmp.
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/healthz"]
+      interval: 30s
+      timeout: 3s
+      start_period: 5s
+      retries: 3

@@ -103,14 +103,17 @@ O projeto vira uma imagem Docker que serve o site estático com nginx, sem root,
 
 - `Dockerfile`: estágio de build (`npm ci`, `npm test`, `npm run build`) e estágio final só com nginx e `dist/`. Se um teste falha, o deploy falha.
 - `deploy/nginx.conf`: gzip, cache longo em `/assets/`, `index.html` sempre revalidado, cabeçalhos de segurança (incluindo CSP) e `/healthz`.
+- `docker-compose.yml`: o serviço `web`, construído a partir do Dockerfile.
 - `.dockerignore`: mantém `node_modules`, `dist` e `_to_delete` fora do contexto.
 
-No Dokploy:
+No Dokploy, com Docker Compose:
 
-1. Crie uma **Application** e aponte para o repositório (ou use o upload de código).
-2. **Build Type**: `Dockerfile`. Caminho do Dockerfile: `Dockerfile`; contexto: `.`.
-3. Em **Domains**, adicione o domínio com **Container Port** `8080` e ative HTTPS.
-4. Não há variáveis de ambiente nem volumes: o app é estático e guarda o progresso no navegador.
+1. Crie um serviço **Compose** (tipo Docker Compose) e aponte para o repositório, branch `main`.
+2. **Compose Path**: `./docker-compose.yml`.
+3. Em **Domains**, adicione o domínio com **Service Name** `web` e **Container Port** `8080`, e ative HTTPS. O Dokploy adiciona sozinho as labels do Traefik e a rede `dokploy-network`.
+4. Deploy. Não há variáveis de ambiente nem volumes: o app é estático e guarda o progresso no navegador.
+
+O `docker-compose.yml` não publica porta no host (`expose`, não `ports`) e não define `container_name`, para o proxy do Dokploy cuidar do roteamento. O contêiner roda com sistema de arquivos somente leitura.
 
 Para testar a mesma imagem na sua máquina:
 
