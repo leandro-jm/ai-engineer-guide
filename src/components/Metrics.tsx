@@ -1,11 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Lesson, MetricVal, Prov } from '../types';
+import { T } from '../i18n';
 
-export const PROV: Record<Prov, [string, string]> = {
-  calc: ['calculado', 'Calculado com a tabela de preços real ou por fórmula'],
-  ref: ['publicado', 'Medido e publicado pela fonte citada no passo'],
-  cen: ['cenário', 'Valor do cenário fictício da lição: mostra a direção, não uma medição'],
-};
+const PROV = T.prov;
 
 function Metric({ label, value, bar }: { label: string; value: MetricVal | undefined; bar: boolean }) {
   const [txt, tone, pct, p] = Array.isArray(value) ? value : [value ?? '—', '', 0, undefined];

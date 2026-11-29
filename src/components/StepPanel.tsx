@@ -1,5 +1,5 @@
-import { CALLOUT, CHAPTER, LESSONS } from '../content';
-import { SOURCES } from '../content/sources';
+import { CALLOUT, CHAPTER, LESSONS, sourceOf } from '../content';
+import { T } from '../i18n';
 import type { Lesson } from '../types';
 
 interface Props {
@@ -18,21 +18,21 @@ export function StepPanel({ lesson, step, next, onPrev, onNext, onGo, onJump }: 
   const st = lesson.steps[step];
   const n = lesson.steps.length;
   const nextLabel =
-    step < n - 1 ? `Próximo: ${lesson.steps[step + 1].short} →` : next ? `${LESSONS[next].title} →` : 'Ver resumos →';
+    step < n - 1 ? T.nextStep(lesson.steps[step + 1].short) : next ? `${LESSONS[next].title} →` : T.seeSummaries;
 
   return (
     <aside className="panel">
       <div className="step" aria-live="polite" key={lesson.id + step}>
         <div className="sh">
           <span>
-            Passo {step + 1} / {n}
+            {T.stepOf(step + 1, n)}
           </span>
           <span className={`badge ${st.ch}`}>{CHAPTER[st.ch]}</span>
         </div>
 
         {st.ch === 'recap' ? (
           <>
-            <h3>Resumo</h3>
+            <h3>{T.recap}</h3>
             <ul className="recap">
               {st.recap?.map((x, i) => <li key={i} dangerouslySetInnerHTML={html(x)} />)}
             </ul>
@@ -40,7 +40,7 @@ export function StepPanel({ lesson, step, next, onPrev, onNext, onGo, onJump }: 
               <button className="next" onClick={() => onGo(next)}>
                 <span className="badge">→</span>
                 <span>
-                  <b>A seguir: {LESSONS[next].title}</b>
+                  <b>{T.upNext(LESSONS[next].title)}</b>
                   <br />
                   <span style={{ color: 'var(--muted)', fontSize: 13 }}>{LESSONS[next].sub}</span>
                 </span>
@@ -49,9 +49,9 @@ export function StepPanel({ lesson, step, next, onPrev, onNext, onGo, onJump }: 
               <div className="next">
                 <span className="badge">✓</span>
                 <span>
-                  <b>Fim da trilha.</b>
+                  <b>{T.endOfTrack}</b>
                   <br />
-                  <span style={{ color: 'var(--muted)', fontSize: 13 }}>Revise tudo na aba Resumos.</span>
+                  <span style={{ color: 'var(--muted)', fontSize: 13 }}>{T.reviewAll}</span>
                 </span>
               </div>
             )}
@@ -68,7 +68,7 @@ export function StepPanel({ lesson, step, next, onPrev, onNext, onGo, onJump }: 
             )}
             {st.chg && (
               <>
-                <div className="chgh">O que mudou</div>
+                <div className="chgh">{T.whatChanged}</div>
                 <ul className="chg">
                   {st.chg.map((c, i) => (
                     <li key={i} className={c[0] === '+' ? 'p' : c[0] === '−' ? 'm' : ''}>
@@ -80,10 +80,10 @@ export function StepPanel({ lesson, step, next, onPrev, onNext, onGo, onJump }: 
             )}
             {st.src && (
               <>
-                <div className="chgh">Fontes</div>
+                <div className="chgh">{T.sources}</div>
                 <ul className="srcs">
                   {st.src.map((id) => {
-                    const s = SOURCES[id];
+                    const s = sourceOf(id);
                     return (
                       <li key={id}>
                         <a href={s.url} target="_blank" rel="noreferrer">
@@ -102,16 +102,16 @@ export function StepPanel({ lesson, step, next, onPrev, onNext, onGo, onJump }: 
 
       <div className="nav">
         <button className="btn" onClick={onPrev} disabled={step === 0}>
-          ← Voltar
+          {T.back}
         </button>
         <button className="btn pri" onClick={onNext}>
           {nextLabel}
         </button>
       </div>
-      <div className="keys">← → passo · R repetir · Espaço pausar · ⌘K buscar</div>
+      <div className="keys">{T.keys}</div>
 
       <div className="goals">
-        <h4>Você vai aprender</h4>
+        <h4>{T.youWillLearn}</h4>
         {lesson.goals.map(([g, s]) => (
           <button key={g} className={`goal ${step >= s ? 'ok' : ''}`} onClick={() => onJump(s)}>
             <i>{step >= s ? '✓' : ''}</i>

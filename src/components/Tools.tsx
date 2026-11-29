@@ -1,8 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { LESSONS, MODULES } from '../content';
 import { DOWNLOADS_FETCHED_AT, TOOLS_FETCHED_AT, TOP_N, candidateCount, fmtDownloads, fmtStars, lessonTools, topTools } from '../content/tools';
-
-const brDate = (iso: string) => iso.split('-').reverse().join('/');
+import { T, fmtDate, fmtNum } from '../i18n';
 
 /** As ferramentas de código aberto mais estreladas de cada módulo, com estrelas reais do GitHub. */
 export function Tools({ focus, onGo }: { focus: string; onGo: (lesson: string) => void }) {
@@ -14,10 +13,9 @@ export function Tools({ focus, onGo }: { focus: string; onGo: (lesson: string) =
 
   return (
     <section className="sums tools">
-      <h1>Ferramentas da comunidade</h1>
+      <h1>{T.toolsTitle}</h1>
       <p>
-        As {TOP_N} ferramentas de código aberto mais estreladas de cada módulo. Estrelas lidas da API do GitHub em{' '}
-        {brDate(TOOLS_FETCHED_AT)}; downloads do último mês (npm e PyPI) lidos em {brDate(DOWNLOADS_FETCHED_AT)}.
+        {T.toolsIntro(TOP_N, fmtDate(TOOLS_FETCHED_AT), fmtDate(DOWNLOADS_FETCHED_AT))}
       </p>
       {MODULES.map((m, mi) => {
         const list = topTools(m.id);
@@ -28,7 +26,7 @@ export function Tools({ focus, onGo }: { focus: string; onGo: (lesson: string) =
               <span className="sw" style={{ background: m.col }} />
               {String(mi + 1).padStart(2, '0')}. {m.n}
               <small>
-                top {list.length} de {candidateCount(m.id)} avaliadas
+                {T.toolsTop(list.length, candidateCount(m.id))}
               </small>
             </h2>
             <ol className="tlist">
@@ -41,12 +39,12 @@ export function Tools({ focus, onGo }: { focus: string; onGo: (lesson: string) =
                     </a>
                     <span>{t.what}</span>
                   </div>
-                  <button className="tl-les" onClick={() => onGo(t.lesson)} title="Abrir a lição">
+                  <button className="tl-les" onClick={() => onGo(t.lesson)} title={T.openLesson}>
                     {LESSONS[t.lesson].title}
                   </button>
-                  <div className="ts" title={`${t.stars.toLocaleString('pt-BR')} estrelas`}>
+                  <div className="ts" title={T.starsTitle(fmtNum(t.stars))}>
                     <b>★ {fmtStars(t.stars)}</b>
-                    {t.dl && <small title={`Pacote ${t.dl.pkg}`}>↓ {fmtDownloads(t.dl)}</small>}
+                    {t.dl && <small title={T.pkgTitle(t.dl.pkg)}>↓ {fmtDownloads(t.dl)}</small>}
                     <div className="mb">
                       <i style={{ width: `${(t.stars / max) * 100}%` }} />
                     </div>
@@ -58,9 +56,7 @@ export function Tools({ focus, onGo }: { focus: string; onGo: (lesson: string) =
         );
       })}
       <p className="foot">
-        Estrela mede popularidade; download mede uso, mas inclui instalações automáticas de CI e não é comparável entre npm e PyPI. A ordem é por
-        estrelas. Downloads só aparecem quando o pacote aponta para o mesmo repositório. Só entram projetos de código aberto com
-        repositório no GitHub; serviços fechados, listas “awesome” e tutoriais ficam de fora. Para atualizar:{' '}
+        {T.toolsFoot}{' '}
         <code>npm run tools:update</code>.
       </p>
     </section>
@@ -74,8 +70,8 @@ export function LessonTools({ lesson, mod, onAll }: { lesson: string; mod: strin
   return (
     <div className="ltools">
       <div className="lth">
-        <span>Ferramentas desta lição</span>
-        <button onClick={onAll}>ver o módulo →</button>
+        <span>{T.lessonTools}</span>
+        <button onClick={onAll}>{T.seeModule}</button>
       </div>
       <ul>
         {list.map((t) => (

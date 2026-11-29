@@ -2,7 +2,11 @@ import { describe, expect, it } from 'vitest';
 import type { Lesson } from '../types';
 
 const mods = import.meta.glob('./lessons/*.ts', { eager: true }) as Record<string, Record<string, Lesson>>;
-const lessons: Lesson[] = Object.values(mods).flatMap((m) => Object.values(m));
+const modsEn = import.meta.glob('./lessons/en/*.ts', { eager: true }) as Record<string, Record<string, Lesson>>;
+const lessonsPt: Lesson[] = Object.values(mods).flatMap((m) => Object.values(m));
+const lessonsEn: Lesson[] = Object.values(modsEn).flatMap((m) => Object.values(m));
+// as duas línguas passam pelas mesmas verificações de consistência
+const lessons: Lesson[] = [...lessonsPt, ...lessonsEn];
 
 describe('conteúdo das lições', () => {
   it('carrega lições', () => {
@@ -10,7 +14,7 @@ describe('conteúdo das lições', () => {
   });
 
   for (const l of lessons) {
-    describe(l.id, () => {
+    describe(`${l.id} (${lessonsEn.includes(l) ? 'en' : 'pt'})`, () => {
       it('tem metadados e passos', () => {
         expect(l.title).toBeTruthy();
         expect(l.steps.length).toBeGreaterThanOrEqual(5);
@@ -47,7 +51,9 @@ describe('conteúdo das lições', () => {
 
 import { MODULES } from './index';
 import { SOURCES } from './sources';
-import { PRICING, callCost, topP, usd, withTemperature } from './pricing';
+import { PRICING, callCost, topP, usd, usdEn, withTemperature } from './pricing';
+import { SOURCE_FACTS_EN } from './sources.en';
+import catalogEn from './tools.catalog.en.json';
 import { TOP_N, rankedTools, topTools } from './tools';
 import catalog from './tools.catalog.json';
 import stars from './tools.stars.json';
@@ -72,6 +78,8 @@ describe('preços e fórmulas', () => {
     expect(callCost(PRICING.small, { in: 120000, out: 300 })).toBeCloseTo(0.06075, 6);
     expect(usd(4.7)).toBe('$4,70');
     expect(usd(243)).toBe('$243');
+    expect(usdEn(4.7)).toBe('$4.70');
+    expect(usdEn(21040)).toBe('$21,040');
   });
   it('temperatura e top-p preservam a soma 1', () => {
     const p = [0.52, 0.31, 0.11, 0.04, 0.02];
@@ -96,5 +104,42 @@ describe('ferramentas', () => {
   it('nenhuma ferramenta aparece em dois módulos', () => {
     const all = MODULES.flatMap((m) => cat[m.id].map((t) => t[0]));
     expect(new Set(all).size).toBe(all.length);
+  });
+});
+
+/** Tudo que não é texto: se a tradução mexer em estrutura, número de passos ou cena, o teste acusa. */
+const shape = (l: Lesson) => ({
+  id: l.id, mod: l.mod, min: l.min, legend: l.legend,
+  metrics: l.metrics.map((m) => [m[0], m[2]]),
+  goals: l.goals.map((g) => g[1]),
+  steps: l.steps.map((s) => ({
+    ch: s.ch, src: s.src, call: s.call?.[0],
+    body: (s.body || []).length, chg: (s.chg || []).map((c) => c.slice(0, 2)), recap: (s.recap || []).length,
+    m: Object.fromEntries(Object.entries(s.m).map(([k, v]) => [k, Array.isArray(v) ? [v[1] || '', v[2], v[3]] : null])),
+    e: Object.fromEntries(Object.entries(s.sc.e).map(([k, e]) => [k, [e.t, e.c, e.r, e.s, e.st, e.hot, e.w, (e.lines || []).length, Array.isArray(e.tag) ? e.tag[1] : null]])),
+    f: s.sc.f, k: s.sc.k, z: (s.sc.z || []).map((z) => z.ids),
+  })),
+});
+
+describe('inglês', () => {
+  const en = Object.fromEntries(lessonsEn.map((l) => [l.id, l]));
+  it('toda lição tem versão em inglês', () => {
+    expect(Object.keys(en).sort()).toEqual(lessonsPt.map((l) => l.id).sort());
+  });
+  for (const pt of lessonsPt) {
+    it(`${pt.id}: mesma estrutura nas duas línguas`, () => {
+      expect(en[pt.id], 'sem tradução').toBeDefined();
+      expect(shape(en[pt.id])).toEqual(shape(pt));
+    });
+    it(`${pt.id}: nível e textos traduzidos`, () => {
+      const l = en[pt.id];
+      expect(['Beginner', 'Intermediate', 'Advanced']).toContain(l.lvl);
+      expect(JSON.stringify(l), 'sobrou português').not.toMatch(/ção|ções|[ãõ]|\b(não|você|para o|para a|lição|passo)\b/i);
+    });
+  }
+  it('toda fonte e toda ferramenta têm texto em inglês', () => {
+    expect(Object.keys(SOURCE_FACTS_EN).sort()).toEqual(Object.keys(SOURCES).sort());
+    const slugs = MODULES.flatMap((m) => (catalog as unknown as Record<string, [string][]>)[m.id].map((t) => t[0]));
+    expect(Object.keys(catalogEn).sort()).toEqual([...slugs].sort());
   });
 });

@@ -2,7 +2,7 @@
   "name": "ai-engineer",
   "private": true,
   "version": "1.0.0",
-  "description": "Curso interativo de AI Engineering com diagramas animados passo a passo",
+  "description": "Guia interativo de AI Engineering com diagramas animados passo a passo",
   "type": "module",
   "scripts": {
     "dev": "vite",

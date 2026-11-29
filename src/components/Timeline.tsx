@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import type { Lesson } from '../types';
+import { T } from '../i18n';
 
 export function Timeline({ lesson, step, onJump }: { lesson: Lesson; step: number; onJump: (i: number) => void }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -10,9 +11,9 @@ export function Timeline({ lesson, step, onJump }: { lesson: Lesson; step: numbe
   return (
     <div className="tl">
       <header>
-        <span>Nesta lição</span>
+        <span>{T.inThisLesson}</span>
         <span>
-          Passo {step + 1} de {lesson.steps.length}
+          {T.stepOfLong(step + 1, lesson.steps.length)}
         </span>
       </header>
       <div className="dots" ref={ref}>
@@ -20,7 +21,7 @@ export function Timeline({ lesson, step, onJump }: { lesson: Lesson; step: numbe
           <button
             key={i}
             className={`dot ${i < step ? 'past' : i === step ? 'cur' : ''}`}
-            aria-label={`Passo ${i + 1}: ${s.short}`}
+            aria-label={T.stepAria(i + 1, s.short)}
             aria-current={i === step ? 'step' : undefined}
             onClick={() => onJump(i)}
           >

@@ -12,9 +12,9 @@ const clamp = (id: string, i: number) => Math.max(0, Math.min(i, LESSONS[id].ste
 
 /** Lê `#/licao/passo` (passo começa em 1) ou `#/resumos`. */
 export function parseHash(hash: string, fallback: Route): Route {
-  if (hash === '#/resumos') return { ...fallback, view: 'sums' };
-  if (hash === '#/ferramentas') return { ...fallback, view: 'tools' };
-  if (hash === '#/laboratorio') return { ...fallback, view: 'lab' };
+  if (hash === '#/resumos' || hash === '#/recaps') return { ...fallback, view: 'sums' };
+  if (hash === '#/ferramentas' || hash === '#/tools') return { ...fallback, view: 'tools' };
+  if (hash === '#/laboratorio' || hash === '#/lab') return { ...fallback, view: 'lab' };
   const m = hash.match(/^#\/([a-z0-9-]+)(?:\/(\d+))?$/);
   if (m && LESSONS[m[1]]) return { view: 'learn', id: m[1], i: clamp(m[1], (Number(m[2]) || 1) - 1) };
   return fallback;

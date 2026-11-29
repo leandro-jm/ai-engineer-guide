@@ -1,6 +1,7 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react';
 import { SceneEngine } from '../engine/SceneEngine';
 import type { Lesson } from '../types';
+import { T } from '../i18n';
 
 export interface SceneHandle {
   replay: () => void;
@@ -53,5 +54,5 @@ export const SceneCanvas = forwardRef<SceneHandle, Props>(function SceneCanvas({
     [lesson, step],
   );
 
-  return <svg ref={svgRef} className="scene" role="img" aria-label={`Diagrama animado: ${lesson.title}`} />;
+  return <svg ref={svgRef} className="scene" role="img" aria-label={T.sceneAria(lesson.title)} />;
 });

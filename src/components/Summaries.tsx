@@ -1,10 +1,11 @@
 import { LESSONS, MODULES } from '../content';
+import { T } from '../i18n';
 
 export function Summaries({ onGo }: { onGo: (id: string) => void }) {
   return (
     <section className="sums">
-      <h1>Resumos</h1>
-      <p>O fechamento de cada lição, numa página. Clique num cartão para abrir a lição.</p>
+      <h1>{T.sumsTitle}</h1>
+      <p>{T.sumsIntro}</p>
       {MODULES.map((m, mi) => (
         <div key={m.id} style={{ marginBottom: 22 }}>
           <h2 style={{ font: '600 15px "Space Grotesk"', margin: '0 0 10px', display: 'flex', alignItems: 'center', gap: 8 }}>

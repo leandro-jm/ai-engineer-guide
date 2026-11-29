@@ -1,6 +1,6 @@
-# AI Engineering — curso interativo
+# AI Engineering — guia interativo
 
-Curso interativo em que cada conceito é um diagrama isométrico animado, percorrido passo a passo.
+Guia interativo em que cada conceito é um diagrama isométrico animado, percorrido passo a passo.
 A lógica segue a do [designed-to-scale](https://designed-to-scale.vercel.app/), com uma identidade visual própria.
 
 - **8 módulos, 24 lições, ~200 passos**: fundamentos de LLM, contexto, RAG, agentes, MCP, evals, produção e harness engineering.
@@ -96,6 +96,17 @@ Depois registre em `src/content/index.ts` (import, `ALL` e a lista `lessons` do 
 - **Ferramentas por lição**: cada lição mostra as três ferramentas mais estreladas ligadas a ela (segundo elemento de cada item em `tools.catalog.json`).
 - **Downloads**: `npm run tools:downloads` lê os downloads do último mês no npm e no PyPI para os pacotes de `content/tools.packages.json` e grava `content/tools.downloads.json`. Um pacote só entra se o registro apontar para o mesmo repositório do catálogo; os demais ficam sem download. A ordem do ranking continua por estrelas.
 - **Lições acrescentadas em 2026-11-28**: `multimodal`, `raciocinio`, `embeddings`, `evals-producao`, `latencia` e `ajuste-fino`. Seguem a mesma regra das demais: números calculados por fórmula ou publicados com fonte; nada de resultado inventado.
+
+## Idiomas (português e inglês)
+
+O guia abre no idioma do navegador: o primeiro idioma preferido que seja português ou inglês decide; qualquer outro cai em inglês. O botão `EN` / `PT` no topo troca e grava a escolha (`localStorage`, chave `aie:lang`); `?lang=en` ou `?lang=pt` na URL força um idioma, útil para compartilhar um link.
+
+- Textos da interface: `src/i18n.ts` (objetos `PT` e `EN`, com o mesmo formato).
+- Lições em inglês: `src/content/lessons/en/`, um arquivo por lição, com o mesmo nome e o mesmo `id` da versão em português. Os ids e as rotas (`#/rag/3`) são os mesmos nas duas línguas.
+- Fontes: `src/content/sources.en.ts`. Ferramentas: `src/content/tools.catalog.en.json`.
+- Números seguem o idioma (`$4,70` em português, `$4.70` em inglês): nas lições em inglês, use `usdEn` e `windowUseEn` de `pricing.ts`.
+
+Ao criar ou alterar uma lição, mexa nas duas versões. Os testes comparam a estrutura das duas (passos, cena, métricas, fontes) e falham se uma lição não tiver tradução ou se sobrar português no arquivo em inglês.
 
 ## Deploy no Dokploy
 

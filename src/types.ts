@@ -84,7 +84,7 @@ export interface Lesson {
   title: string;
   sub: string;
   min: number;
-  lvl: 'Iniciante' | 'Intermediário' | 'Avançado';
+  lvl: 'Iniciante' | 'Intermediário' | 'Avançado' | 'Beginner' | 'Intermediate' | 'Advanced';
   /** [chave, rótulo, mostrarBarra?] */
   metrics: [string, string, (0 | 1)?][];
   legend: FlowKind[];

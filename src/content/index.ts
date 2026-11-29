@@ -1,4 +1,7 @@
 import type { Lesson, Module } from '../types';
+import { LANG } from '../i18n';
+import { SOURCES } from './sources';
+import { SOURCE_FACTS_EN, SOURCE_TITLES_EN } from './sources.en';
 import { tokens } from './lessons/tokens';
 import { sampling } from './lessons/sampling';
 import { modelos } from './lessons/modelos';
@@ -30,7 +33,13 @@ import { evalsProducao } from './lessons/evals-producao';
 import { latencia } from './lessons/latencia';
 import { ajusteFino } from './lessons/ajuste-fino';
 
-export const MODULES: Module[] = [
+const EN = LANG === 'en';
+const MODULE_NAMES_EN: Record<string, string> = {
+  m1: 'LLM fundamentals', m2: 'From prompt to context', m3: 'RAG', m4: 'Agents', m5: 'MCP and integrations',
+  m6: 'Evals', m7: 'LLMs in production', m8: 'Harness engineering',
+};
+
+const MODULES_PT: Module[] = [
   { id: 'm1', n: 'Fundamentos de LLM', col: 'var(--c-llm)', lessons: ['tokens', 'sampling', 'modelos', 'multimodal'] },
   { id: 'm2', n: 'Do prompt ao contexto', col: 'var(--c-gate)', lessons: ['contexto', 'fewshot', 'estruturada', 'raciocinio'] },
   { id: 'm3', n: 'RAG', col: 'var(--c-vdb)', lessons: ['embeddings', 'rag', 'chunking', 'busca-agentica'] },
@@ -41,14 +50,24 @@ export const MODULES: Module[] = [
   { id: 'm8', n: 'Harness engineering', col: 'var(--c-mem)', lessons: ['harness', 'sandboxes', 'factory'] },
 ];
 
-const ALL: Lesson[] = [
+export const MODULES: Module[] = EN ? MODULES_PT.map((m) => ({ ...m, n: MODULE_NAMES_EN[m.id] })) : MODULES_PT;
+
+const ALL_PT: Lesson[] = [
   tokens, sampling, modelos, contexto, fewshot, estruturada, rag, chunking, buscaAgentica,
   agentes, memoria, multiagente, mcp, servidorMcp, skillsMcpCli, evals, sinteticos, trajetorias,
   producao, injection, custo, harness, sandboxes, factory,
   multimodal, raciocinio, embeddings, evalsProducao, latencia, ajusteFino,
 ];
 
-export const LESSONS: Record<string, Lesson> = Object.fromEntries(ALL.map((l) => [l.id, l]));
+/** As lições em inglês ficam em lessons/en, com o mesmo nome de arquivo e o mesmo id. */
+const EN_MODS = import.meta.glob('./lessons/en/*.ts', { eager: true }) as Record<string, Record<string, Lesson>>;
+export const LESSONS_EN: Record<string, Lesson> = Object.fromEntries(
+  Object.values(EN_MODS).flatMap((m) => Object.values(m)).map((l) => [l.id, l]),
+);
+export const LESSONS_PT: Record<string, Lesson> = Object.fromEntries(ALL_PT.map((l) => [l.id, l]));
+
+/** Lição sem tradução cai no português, para o guia nunca ficar com buraco. */
+export const LESSONS: Record<string, Lesson> = EN ? { ...LESSONS_PT, ...LESSONS_EN } : LESSONS_PT;
 
 /** Ordem canônica da trilha: módulo a módulo. */
 export const ORDER: string[] = MODULES.flatMap((m) => m.lessons);
@@ -60,17 +79,24 @@ export const nextLesson = (id: string): string | null => {
   return i >= 0 && i < ORDER.length - 1 ? ORDER[i + 1] : null;
 };
 
-export const CHAPTER: Record<string, string> = {
-  setup: 'Contexto', problem: 'Problema', technique: 'Técnica', solution: 'Solução',
-  tradeoff: 'Trade-off', insight: 'Insight', recap: 'Resumo',
-};
+export const CHAPTER: Record<string, string> = EN
+  ? { setup: 'Context', problem: 'Problem', technique: 'Technique', solution: 'Solution', tradeoff: 'Trade-off', insight: 'Insight', recap: 'Recap' }
+  : { setup: 'Contexto', problem: 'Problema', technique: 'Técnica', solution: 'Solução', tradeoff: 'Trade-off', insight: 'Insight', recap: 'Resumo' };
 
-export const CALLOUT: Record<string, string> = { tip: 'Dica', insight: 'Insight', warn: 'Atenção' };
+export const CALLOUT: Record<string, string> = EN
+  ? { tip: 'Tip', insight: 'Insight', warn: 'Warning' }
+  : { tip: 'Dica', insight: 'Insight', warn: 'Atenção' };
 
 export const LEGEND: Record<string, [string, string]> = {
-  req: ['requisição', 'var(--ink)'],
-  res: ['resposta', 'var(--mint-d)'],
+  req: [EN ? 'request' : 'requisição', 'var(--ink)'],
+  res: [EN ? 'response' : 'resposta', 'var(--mint-d)'],
   tok: ['tokens', '#7a5cff'],
-  data: ['dados', '#2f7bd6'],
-  fail: ['falha', 'var(--red)'],
+  data: [EN ? 'data' : 'dados', '#2f7bd6'],
+  fail: [EN ? 'failure' : 'falha', 'var(--red)'],
+};
+
+/** Fonte citada, com o resumo no idioma em uso. */
+export const sourceOf = (id: string) => {
+  const s = SOURCES[id];
+  return EN ? { ...s, title: SOURCE_TITLES_EN[id] ?? s.title, fact: SOURCE_FACTS_EN[id] ?? s.fact } : s;
 };

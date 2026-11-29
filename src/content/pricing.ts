@@ -45,21 +45,27 @@ export function callCost(p: Price, c: Call): number {
   return ((c.in - cached) * t.in + cached * t.cacheRead + c.out * t.out) / 1e6;
 }
 
-const nf = (n: number, d: number) => n.toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
+export type Locale = 'pt-BR' | 'en-US';
 
-/** Formata dólares no padrão do curso: $4,70 · $243 · $0,0047 */
-export function usd(n: number): string {
-  if (n >= 100) return '$' + nf(n, 0);
-  if (n >= 1) return '$' + nf(n, 2);
-  if (n >= 0.01) return '$' + nf(n, 3).replace(/0$/, '');
-  return '$' + nf(n, 4);
+const nf = (n: number, d: number, loc: Locale) => n.toLocaleString(loc, { minimumFractionDigits: d, maximumFractionDigits: d });
+
+/** Formata dólares: $4,70 · $243 · $0,0047 (pt-BR) ou $4.70 · $243 · $0.0047 (en-US). */
+export function usd(n: number, loc: Locale = 'pt-BR'): string {
+  if (n >= 100) return '$' + nf(n, 0, loc);
+  if (n >= 1) return '$' + nf(n, 2, loc);
+  if (n >= 0.01) return '$' + nf(n, 3, loc).replace(/0$/, '');
+  return '$' + nf(n, 4, loc);
 }
 
 /** Fração da janela ocupada, como texto e como percentual para a barra. */
-export function windowUse(p: Price, tokens: number): [string, number] {
+export function windowUse(p: Price, tokens: number, loc: Locale = 'pt-BR'): [string, number] {
   const pct = (tokens / p.ctx) * 100;
-  return [nf(pct, pct < 10 ? 1 : 0) + '%', pct];
+  return [nf(pct, pct < 10 ? 1 : 0, loc) + '%', pct];
 }
+
+/** As mesmas funções com formato en-US, para as lições em inglês. */
+export const usdEn = (n: number) => usd(n, 'en-US');
+export const windowUseEn = (p: Price, tokens: number) => windowUse(p, tokens, 'en-US');
 
 /** Reescala uma distribuição de probabilidades pela temperatura T (softmax de logits / T). */
 export function withTemperature(probs: number[], T: number): number[] {

@@ -23,7 +23,7 @@ describe('rotas', () => {
   });
 });
 
-describe('índice do curso', () => {
+describe('índice do guia', () => {
   it('toda lição listada existe e aparece uma vez', () => {
     expect(new Set(ORDER).size).toBe(ORDER.length);
     for (const id of ORDER) expect(LESSONS[id], id).toBeDefined();

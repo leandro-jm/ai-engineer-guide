@@ -11,8 +11,8 @@ import { Summaries } from './components/Summaries';
 import { Timeline } from './components/Timeline';
 import { LessonTools, Tools } from './components/Tools';
 import { Lab } from './components/Lab';
-import { PROV } from './components/Metrics';
 import { PRICING } from './content/pricing';
+import { OTHER_LANG, T, fmtDate, setLang } from './i18n';
 
 type Theme = 'auto' | 'light' | 'dark';
 const THEME_ICON: Record<Theme, string> = { auto: '◐', light: '☀', dark: '☾' };
@@ -39,6 +39,12 @@ export default function App() {
   const next = nextLesson(lesson.id);
 
   const isDone = useCallback((id: string) => (seen[id] ?? -1) >= LESSONS[id].steps.length - 1, [seen]);
+
+  // idioma do documento
+  useEffect(() => {
+    document.documentElement.lang = T.htmlLang;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', T.metaDescription);
+  }, []);
 
   // tema
   useEffect(() => {
@@ -108,14 +114,14 @@ export default function App() {
   }, [move, searchOpen, route.view]);
 
   const tabs: [string, string][] = [
-    ['learn', 'Aprender'],
-    ['practice', 'Prática'],
-    ['lab', 'Laboratório'],
-    ['tools', 'Ferramentas'],
-    ['sums', 'Resumos'],
+    ['learn', T.tabs.learn],
+    ['practice', T.tabs.practice],
+    ['lab', T.tabs.lab],
+    ['tools', T.tabs.tools],
+    ['sums', T.tabs.sums],
   ];
   const onTab = (v: string) => {
-    if (v === 'practice') flash('A prática chega em breve');
+    if (v === 'practice') flash(T.practiceSoon);
     else go({ ...route, view: v as 'learn' | 'sums' | 'tools' | 'lab' });
   };
   const lessonPos = mod.lessons.indexOf(lesson.id) + 1;
@@ -123,13 +129,13 @@ export default function App() {
   return (
     <>
       <header className="top">
-        <button className="menu" onClick={() => setSideOpen((o) => !o)} aria-label="Abrir índice do curso">
-          ☰ Curso
+        <button className="menu" onClick={() => setSideOpen((o) => !o)} aria-label={T.menuAria}>
+          {T.menu}
         </button>
         <div className="brand">
-          <i>AI</i>AI Engineering <small>curso interativo</small>
+          <i>AI</i>AI Engineering <small>{T.tagline}</small>
         </div>
-        <nav className="tabs" aria-label="Seções">
+        <nav className="tabs" aria-label={T.sections}>
           {tabs.map(([v, label]) => (
             <button key={v} className="tab" aria-current={route.view === v} onClick={() => onTab(v)}>
               {label}
@@ -141,10 +147,13 @@ export default function App() {
             <circle cx="7" cy="7" r="5" />
             <path d="m11 11 4 4" />
           </svg>
-          Buscar lições e conceitos… <kbd>⌘K</kbd>
+          {T.search} <kbd>⌘K</kbd>
         </button>
-        <button className="icon-btn" title={`Tema: ${theme}`} aria-label="Alternar tema" onClick={() => setTheme(THEME_NEXT[theme])}>
+        <button className="icon-btn" title={T.theme(theme)} aria-label={T.themeAria} onClick={() => setTheme(THEME_NEXT[theme])}>
           {THEME_ICON[theme]}
+        </button>
+        <button className="icon-btn lang" title={T.langTitle} aria-label={T.langTitle} onClick={() => setLang(OTHER_LANG)}>
+          {OTHER_LANG.toUpperCase()}
         </button>
       </header>
 
@@ -163,7 +172,7 @@ export default function App() {
             <div className="head">
               <div style={{ flex: '1 1 320px' }}>
                 <div className="crumb">
-                  {String(MODULES.indexOf(mod) + 1).padStart(2, '0')}. {mod.n} · Lição {lessonPos} de {mod.lessons.length}
+                  {String(MODULES.indexOf(mod) + 1).padStart(2, '0')}. {mod.n} · {T.crumb(lessonPos, mod.lessons.length)}
                 </div>
                 <h1>{lesson.title}</h1>
                 <p>{lesson.sub}</p>
@@ -171,9 +180,9 @@ export default function App() {
               <div className="chips">
                 <span className="chip a">⏱ {lesson.min} min</span>
                 <span className="chip b">{lesson.lvl}</span>
-                <span className="chip c">{lesson.steps.length} passos</span>
+                <span className="chip c">{T.steps(lesson.steps.length)}</span>
                 <button className="chip link" onClick={() => go({ ...route, view: 'tools' })}>
-                  Ferramentas do módulo →
+                  {T.moduleTools}
                 </button>
               </div>
             </div>
@@ -190,21 +199,21 @@ export default function App() {
                 ))}
               </div>
               {lesson.metrics.length > 0 && (
-                <div className="note" title={`Preços de ${PRICING.mid.name} e ${PRICING.small.name}, lidos em ${PRICING.asOf.split('-').reverse().join('/')}`}>
+                <div className="note" title={T.pricesNote(PRICING.mid.name, PRICING.small.name, fmtDate(PRICING.asOf))}>
                   {(['calc', 'ref', 'cen'] as const).map((p) => (
-                    <span key={p} title={PROV[p][1]}>
+                    <span key={p} title={T.prov[p][1]}>
                       <i className={`pv ${p}`} />
-                      {PROV[p][0]}
+                      {T.prov[p][0]}
                     </span>
                   ))}
                 </div>
               )}
               <div className="ctrl">
-                <button className="btn" title="Repetir passo (R)" onClick={() => scene.current?.replay()}>
-                  ↺ Repetir
+                <button className="btn" title={T.replayTitle} onClick={() => scene.current?.replay()}>
+                  {T.replay}
                 </button>
-                <button className="btn" title="Pausar (Espaço)" onClick={() => setPaused((p) => !p)}>
-                  {paused ? '▶ Continuar' : '❚❚ Pausar'}
+                <button className="btn" title={T.pauseTitle} onClick={() => setPaused((p) => !p)}>
+                  {paused ? T.resume : T.pause}
                 </button>
               </div>
             </div>

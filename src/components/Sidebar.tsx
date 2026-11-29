@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { LESSONS, MODULES, ORDER, moduleOf } from '../content';
+import { T } from '../i18n';
 
 interface Props {
   current: string;
@@ -26,9 +27,9 @@ export function Sidebar({ current, isDone, open, onPick }: Props) {
   const done = ORDER.filter(isDone).length;
 
   return (
-    <aside className={`side ${open ? 'on' : ''}`} aria-label="Índice do curso">
+    <aside className={`side ${open ? 'on' : ''}`} aria-label={T.sideAria}>
       <h2>
-        Trilha AI Engineering <span>{ORDER.length} lições</span>
+        {T.track} <span>{T.lessons(ORDER.length)}</span>
       </h2>
       <div className="tree">
         {MODULES.map((m, mi) => {
@@ -62,9 +63,9 @@ export function Sidebar({ current, isDone, open, onPick }: Props) {
       </div>
       <div className="prog">
         <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-          <span>Progresso</span>
+          <span>{T.progress}</span>
           <span>
-            {done} / {ORDER.length} lições
+            {T.progressOf(done, ORDER.length)}
           </span>
         </div>
         <div className="bar">

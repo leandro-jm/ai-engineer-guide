@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { LESSONS, ORDER } from '../content';
+import { T } from '../i18n';
 
 interface Hit {
   kind: 'lesson' | 'concept';
@@ -19,7 +20,7 @@ function buildIndex(): Hit[] {
     out.push({ kind: 'lesson', id, i: 0, title: l.title, sub: l.sub });
     l.steps.forEach((s, i) => {
       if (s.ch !== 'recap')
-        out.push({ kind: 'concept', id, i, title: s.title || s.short, sub: `${l.title} · passo ${i + 1} · ${strip((s.body || []).join(' '))}` });
+        out.push({ kind: 'concept', id, i, title: s.title || s.short, sub: `${l.title} · ${T.stepLower(i + 1)} · ${strip((s.body || []).join(' '))}` });
     });
   }
   return out;
@@ -69,17 +70,17 @@ export function SearchPalette({ onClose, onGo }: { onClose: () => void; onGo: (i
   };
 
   const groups: [string, Hit[]][] = [
-    ['Lições', hits.filter((h) => h.kind === 'lesson')],
-    ['Conceitos', hits.filter((h) => h.kind === 'concept')],
+    [T.lessonsGroup, hits.filter((h) => h.kind === 'lesson')],
+    [T.conceptsGroup, hits.filter((h) => h.kind === 'concept')],
   ];
   let n = 0;
 
   return (
     <div className="ov on" onClick={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="pal" role="dialog" aria-label="Buscar">
-        <input ref={input} value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={onKey} placeholder="Buscar lições e conceitos…" autoComplete="off" />
+      <div className="pal" role="dialog" aria-label={T.searchAria}>
+        <input ref={input} value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={onKey} placeholder={T.search} autoComplete="off" />
         <div className="res">
-          {!hits.length && <div className="empty">Nada encontrado. Tente “cache”, “rerank” ou “MCP”.</div>}
+          {!hits.length && <div className="empty">{T.searchEmpty}</div>}
           {groups.map(([label, list]) =>
             list.length ? (
               <div key={label}>
